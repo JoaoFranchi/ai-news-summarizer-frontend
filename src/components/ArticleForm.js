@@ -4,6 +4,7 @@ import { createArticle } from '../api';
 const ArticleForm = ({ onArticleCreated }) => {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
+  const [category, setCategory] = useState('General');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -22,12 +23,14 @@ const ArticleForm = ({ onArticleCreated }) => {
       const response = await createArticle({
         title,
         content,
+        category,
         source_url: null,
       });
 
       // Clear form
       setTitle('');
       setContent('');
+      setCategory('General');
 
       // Notify parent component
       if (onArticleCreated) {
@@ -66,6 +69,21 @@ const ArticleForm = ({ onArticleCreated }) => {
             style={{ ...styles.input, minHeight: '120px' }}
             disabled={loading}
           />
+        </div>
+        <div style={styles.formGroup}>
+          <label>Category:</label>
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            style={styles.input}
+            disabled={loading}
+          >
+            {['General', 'Politics', 'Sports', 'Technology', 'Economy'].map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
         </div>
         <button type="submit" style={styles.button} disabled={loading}>
           {loading ? 'Creating...' : 'Create Article'}

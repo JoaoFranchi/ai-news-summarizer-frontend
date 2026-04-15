@@ -1,5 +1,12 @@
 import React from 'react';
 
+const formatLengthLabel = (length) => {
+  if (!length || typeof length !== 'string') {
+    return 'Medium';
+  }
+  return `${length.charAt(0).toUpperCase()}${length.slice(1).toLowerCase()}`;
+};
+
 const SummaryBox = ({ summary, onClose }) => {
   if (!summary) {
     return null;
@@ -12,24 +19,14 @@ const SummaryBox = ({ summary, onClose }) => {
           ×
         </button>
         <h2>Summary Generated</h2>
+        <div style={styles.metaRow}>
+          <span style={styles.lengthBadge}>Length: {formatLengthLabel(summary.length)}</span>
+        </div>
         
         <div style={styles.summarySection}>
           <h3>Summary:</h3>
           <p style={styles.text}>{summary.summary}</p>
         </div>
-
-        {summary.key_points && summary.key_points.length > 0 && (
-          <div style={styles.keyPointsSection}>
-            <h3>Key Points:</h3>
-            <ul style={styles.list}>
-              {summary.key_points.map((point, idx) => (
-                <li key={idx} style={styles.listItem}>
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
 
         <button style={styles.okButton} onClick={onClose}>
           OK
@@ -76,18 +73,22 @@ const styles = {
   summarySection: {
     marginBottom: '20px',
   },
-  keyPointsSection: {
-    marginBottom: '20px',
+  metaRow: {
+    marginBottom: '12px',
+  },
+  lengthBadge: {
+    display: 'inline-block',
+    backgroundColor: '#eef5ff',
+    color: '#1f4f9a',
+    border: '1px solid #bfd2f4',
+    borderRadius: '999px',
+    padding: '5px 10px',
+    fontSize: '12px',
+    fontWeight: 600,
+    letterSpacing: '0.2px',
   },
   text: {
     lineHeight: '1.6',
-    color: '#333',
-  },
-  list: {
-    paddingLeft: '20px',
-  },
-  listItem: {
-    marginBottom: '8px',
     color: '#333',
   },
   okButton: {
